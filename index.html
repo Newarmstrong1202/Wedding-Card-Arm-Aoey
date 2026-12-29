@@ -348,6 +348,10 @@ main .petals i:nth-child(3n):before{background:linear-gradient(125deg,#eff0da,#8
 @media(prefers-reduced-motion:reduce){#gate .crest:after{animation:none;display:none}}
 #gate .crest b{font:400 .94em/1 Bodoni,C,serif}
 #gate .crest em{font-size:.48em}
+#gate .crest svg{display:none}
+#gate .crest.aa svg{display:block;height:100%;width:52cqw;filter:drop-shadow(0 1px .4px #fffcf4)}
+#gate .crest.aa :is(b,em){display:none}
+#gate .crest.aa:after{display:none}
 main #tide{mask-image:linear-gradient(transparent 16%,black 29%,black 50%,transparent 63%);-webkit-mask-image:linear-gradient(transparent 16%,black 29%,black 50%,transparent 63%)}
 </style><style>
 main #dress{background:linear-gradient(180deg,#fffaf1,#fff3f5 48%,#fffaf1);text-align:center}
@@ -2290,7 +2294,12 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</template><aside id="loading">Arm &amp; Aoey</aside><button id="gate"><i></i><i></i><span class="saveDate">SAVE THE DATE</span><span class="crest" aria-hidden="true"><b>A</b><em>&amp;</em><b>A</b></span><span class="names">Arm <em>&</em> Aoey<small>20 มีนาคม 2570</small></span><span class="tap">แตะเพื่อเปิดซอง</span></button>
+</template><aside id="loading">Arm &amp; Aoey</aside><button id="gate"><i></i><i></i><span class="saveDate">SAVE THE DATE</span><span class="crest aa" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 220">
+<defs><linearGradient id="aaCopper" gradientUnits="userSpaceOnUse" x2="145" y2="63"><stop stop-color="#64311f"/><stop offset=".27" stop-color="#ad6443"/><stop offset=".43" stop-color="#d49969"/><stop offset=".56" stop-color="#97502f"/><stop offset=".81" stop-color="#743822"/><stop offset="1" stop-color="#b97950"/></linearGradient>
+<linearGradient id="aaGold" x2=".8" y2=".6"><stop stop-color="#84521c"/><stop offset=".5" stop-color="#c99031"/><stop offset=".75" stop-color="#f4d182"/><stop offset="1" stop-color="#91601e"/></linearGradient></defs>
+<g fill="url(#aaCopper)" transform="translate(3 4)"><path d="M4 141C16 140 20 136 25 124L75 3H78L131 130Q135 141 148 141V143H110V141Q116 141 110 127L71 21L29 125Q23 141 45 141V143H4Z"/><path d="M103 92C69 93 10 71 6 99C4 112 21 114 22 104C22 98 13 98 14 104C14 107 16 108 18 108C9 111 4 100 12 93C26 81 76 97 103 95Z"/></g><g fill="url(#aaCopper)" transform="translate(119 70)"><path d="M4 141C16 140 20 136 25 124L75 3H78L131 130Q135 141 148 141V143H92V141Q116 141 110 127L71 21L29 125Q23 141 45 141V143H4Z M41 92H103V95H40Z"/></g>
+<path transform="translate(-9 0) scale(.93)" d="M160 108C172 88 146 85 142 102C137 123 169 165 201 164C229 163 237 130 219 129C211 129 210 139 218 140C222 140 225 137 224 134C231 144 218 161 201 161C174 160 145 112 151 98C155 89 169 99 159 107C146 119 101 116 99 145C97 176 148 181 169 133Q176 118 190 118L190 116H159V118Q172 118 166 132C150 172 109 173 109 145C109 121 151 119 160 108Z" fill="url(#aaGold)" stroke="#fff4e4" stroke-width="2.7" paint-order="stroke"/>
+</svg><b>A</b><em>&amp;</em><b>A</b></span><span class="names">Arm <em>&</em> Aoey<small>20 มีนาคม 2570</small></span><span class="tap">แตะเพื่อเปิดซอง</span></button>
 <main inert id="home">
 <div id="bar"><a class="seal" href="#home"></a><button id="toggle" aria-label="เมนู" aria-expanded="false">☰</button><nav hidden id="jump"></nav></div>
 <header><div><small>ขอเชิญร่วมงานแต่งงานของ</small><h1>Arm <em>&</em> Aoey</h1><small>20 มีนาคม 2570</small></div></header><canvas id="tide" aria-hidden="true" width="1080" height="600"></canvas>
@@ -2655,6 +2664,7 @@ reply.onsubmit=async e=>{
 function render(){
  const date=new Date(f.date+'T12:00:00+07:00'),fmt=(locale,opt)=>date.toLocaleDateString(locale,{...opt,timeZone:'Asia/Bangkok'})
  const names=f.a+' & '+f.b,full=fmt('th-TH-u-ca-buddhist',{day:'numeric',month:'long',year:'numeric'})
+ document.querySelector('.crest').classList.toggle('aa',[f.a,f.b].every(name=>/^a/i.test(name)))
  document.querySelectorAll('.crest b').forEach((b,i)=>b.textContent=Array.from(i?f.b:f.a)[0]||'')
  document.title=names+' — '+full
  const stamp=el('small',full)
