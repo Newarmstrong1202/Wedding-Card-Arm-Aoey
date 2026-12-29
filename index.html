@@ -346,6 +346,9 @@ main .petals i:nth-child(3n):before{background:linear-gradient(125deg,#eff0da,#8
 #games .quiztabs button[aria-pressed=true],#games .advance{background:#6b5039}
 #games .lovenames span{color:#875632}
 @media(prefers-reduced-motion:reduce){#gate .crest:after{animation:none;display:none}}
+#gate .crest b{font:400 .94em/1 Bodoni,C,serif}
+#gate .crest em{font-size:.48em}
+main #tide{mask-image:linear-gradient(transparent 16%,black 29%,black 50%,transparent 63%);-webkit-mask-image:linear-gradient(transparent 16%,black 29%,black 50%,transparent 63%)}
 </style><body class="closed"><template id="licenses">Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: urw-base35-fonts
 Source: https://github.com/ArtifexSoftware/urw-base35-fonts
@@ -2781,7 +2784,7 @@ let shore=new Float32Array(w),cross=new Float32Array(w),sun=new Float32Array(w)
 function paint(t){
  for(let u=0;u<w;u++){
   const x=u/w
-  shore[u]=.69+.049*sin(t*1.24+3*x)+.023*sin(13*x-.73*t)+.012*cos(31*x+.89*t)+.007*noise(110*x,t)
+  shore[u]=.48+.035*sin(t*1.24+3*x)+.023*sin(13*x-.73*t)+.012*cos(31*x+.89*t)+.007*noise(110*x,t)
   cross[u]=.039*sin(x*9+t*.45)+.017*sin(x*22-t*.29)
   sun[u]=exp(-((x-.57)**2)*52)
  }
@@ -2813,7 +2816,7 @@ function paint(t){
     const lace=clip((.059-dist)*22+grain*.9+n)*clip(z*2.4)
     const white=clip(foam+lace)*clip(1+edge*75)
     const water=clip(edge*900)
-    opacity=clip(white*.87+glint*.54+water*(.07+.16*crest))
+    opacity=clip(white*.69+glint*.52+water*(.07+.16*crest))*clip((.49-abs(x-.5))*8)
     const pink=clip(.23+.8*sun[u]+.2*n)
     r=(175+pink*50+shine)*water+(246-20*wet+grain*9)*(1-water)
     g=(193-pink*15+shine*.84)*water+(226-30*wet+grain*10)*(1-water)
