@@ -2644,6 +2644,12 @@ function inside(names,full){
  scrollNav()
 }
 const reply=$('#rsvp form'),send=$('#rsvp button'),message=$('#rsvp output')
+const sheetEndpoint=''
+let lastRequest='',requestId='',sent=false
+if(sheetEndpoint){
+ $('#rsvp p').textContent='บ่าวสาวจะเก็บคำตอบใน Google Sheets เพื่อจัดที่นั่งและอาหาร กรุณากรอกเฉพาะข้อมูลที่ต้องการแจ้งผู้จัดงาน'
+ send.textContent='ส่งคำตอบให้บ่าวสาว'
+}
 reply.onchange=()=>{for(let k of ['food','count']){let x=reply.elements[k];x.disabled=reply.elements.attend.value==='no';x.parentElement.hidden=x.disabled}}
 reply.onsubmit=async e=>{
  e.preventDefault()
@@ -2651,6 +2657,28 @@ reply.onsubmit=async e=>{
  const payload=Object.fromEntries(new FormData(reply))
  if(!payload.who.trim()){message.textContent='กรุณากรอกชื่อ';return}
 
+ if(sheetEndpoint){
+  if(send.disabled||sent)return
+  const data=JSON.stringify(payload)
+  if(data!==lastRequest){requestId=crypto.randomUUID();lastRequest=data}
+  message.textContent='กำลังบันทึกคำตอบ…'
+  send.disabled=true
+  const fields=Array.from(reply.querySelectorAll('input,textarea')).filter(x=>!x.disabled)
+  fields.forEach(x=>x.disabled=true)
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000)
+  try{
+   const res=await fetch(sheetEndpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal:ctrl.signal,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...payload,id:requestId})})
+   if(!res.ok||(await res.json()).ok!==true)throw Error()
+   sent=true
+   send.textContent='ส่งแล้ว'
+   message.textContent='บันทึกคำตอบเรียบร้อยแล้ว ขอบคุณที่แจ้งให้เราทราบนะคะ'
+  }catch{
+   message.textContent='ยังยืนยันการบันทึกไม่ได้ กรุณาลองส่งอีกครั้ง หรือแจ้งบ่าวสาวโดยตรง'
+   fields.forEach(x=>x.disabled=false)
+   send.disabled=false
+  }finally{clearTimeout(timer)}
+  return
+ }
  const text=['ตอบรับงานแต่ง '+f.a+' & '+f.b,'จาก '+payload.who.trim(),payload.attend==='yes'?'ยินดีไปร่วมงาน '+payload.count+' คน':'ไม่สะดวกไปร่วมงาน',payload.food?'ข้อจำกัดด้านอาหาร '+payload.food:'',payload.note].filter(Boolean).join(String.fromCharCode(10))
  message.textContent=''
  if(navigator.share){
