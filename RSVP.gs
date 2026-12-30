@@ -1,26 +1,8 @@
-// Aoey & Arm • Run setup once as the owner, then deploy as a web app.
+// เปิดจากชีตรายชื่อแขกในเมนู ส่วนขยาย > Apps Script แล้วเรียก setup หนึ่งครั้ง
 function setup() {
-  const props = PropertiesService.getScriptProperties();
-  let id = props.getProperty('BOOK');
-  if (!id) {
-    const book = SpreadsheetApp.create('Aoey & Arm • ตอบรับงานแต่ง 20 มีนาคม 2570');
-    book.setSpreadsheetTimeZone('Asia/Bangkok');
-    const tab = book.getSheets()[0].setName('RSVP');
-    tab.appendRow(['เวลาประเทศไทย','ชื่อผู้ตอบ','การตอบรับ','จำนวนคน','ข้อจำกัดด้านอาหาร','ข้อความถึงบ่าวสาว','รหัสรายการ']);
-    tab.getRange('A1:G1').setBackground('#82482f').setFontColor('white').setFontWeight('bold');
-    tab.setFrozenRows(1);
-    tab.setColumnWidths(1,6,190);
-    tab.setColumnWidths(5,2,300);
-    tab.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm:ss');
-    tab.hideColumns(7);
-    const report = book.insertSheet('สรุป');
-    report.getRange('A1:B4').setValues([['Aoey & Arm','จำนวน'],['ผู้ร่วมงานรวม (คน)','=SUM(RSVP!D2:D)'],['ตอบรับ (รายการ)','=COUNTIF(RSVP!C2:C,"ร่วมงาน")'],['ไม่สะดวก (รายการ)','=COUNTIF(RSVP!C2:C,"ไม่สะดวก")']]);
-    report.setColumnWidth(1,230);
-    report.getRange('A1:B1').setBackground('#f8cbd7').setFontWeight('bold');
-    id = book.getId();
-    props.setProperty('BOOK',id);
-  }
-  console.log(SpreadsheetApp.openById(id).getUrl());
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  if (!book || !book.getSheetByName("RSVP") || book.getSheetByName("RSVP").getRange("G1").getValue() !== "รหัสรายการ") throw Error("กรุณาเปิดจากชีตตอบรับ Aoey & Arm");
+  PropertiesService.getScriptProperties().setProperty("BOOK",book.getId());
 }
 
 function doPost(e) {
